@@ -19,7 +19,8 @@
       "Bash(taskkill:*)",
       "Bash(nul)",
       "Bash(dir:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(mkdir:*)"
     ],
     "deny": [],
     "ask": []
