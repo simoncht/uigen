@@ -5,6 +5,7 @@ import {
   useContext,
   ReactNode,
   useEffect,
+  useState,
 } from "react";
 import { useChat as useAIChat } from "@ai-sdk/react";
 import { Message } from "ai";
@@ -32,12 +33,11 @@ export function ChatProvider({
   initialMessages = [],
 }: ChatContextProps & { children: ReactNode }) {
   const { fileSystem, handleToolCall } = useFileSystem();
+  const [input, setInput] = useState("");
 
   const {
     messages,
-    input,
-    handleInputChange,
-    handleSubmit,
+    sendMessage,
     status,
   } = useAIChat({
     api: "/api/chat",
@@ -50,6 +50,26 @@ export function ChatProvider({
       handleToolCall(toolCall);
     },
   });
+
+  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    setInput(e.target.value);
+  };
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!input.trim()) return;
+
+    sendMessage({
+      role: "user",
+      content: input,
+    }, {
+      body: {
+        files: fileSystem.serialize(),
+        projectId,
+      },
+    });
+    setInput("");
+  };
 
   // Track anonymous work
   useEffect(() => {

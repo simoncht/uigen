@@ -78,7 +78,8 @@ test("MessageList renders messages with parts", () => {
   render(<MessageList messages={messages} />);
 
   expect(screen.getByText("Creating your component...")).toBeDefined();
-  expect(screen.getByText("str_replace_editor")).toBeDefined();
+  // Now shows user-friendly message instead of technical tool name
+  expect(screen.getByText("Working on file")).toBeDefined();
 });
 
 test("MessageList shows content for assistant message with content", () => {
